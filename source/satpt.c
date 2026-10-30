@@ -261,7 +261,7 @@ static void update_unknowns(double* S,double* dlnns,int nsp,int nel,int ic,doubl
     *n = n_copy;   // thing pointed to by n set to exp(lnn + S[0]);
 
     lnbcopy = *lnb;
-    lambda = update_limit_factor(lnbcopy, S[nel+1], relaxation_limit);
+    lambda = update_limit_factor(lnn, S[nel+1], relaxation_limit);
     newlnb = lnbcopy + lambda*S[nel+1];
     *lnb = newlnb;
     b0[ic] = exp(newlnb);
