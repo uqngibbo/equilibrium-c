@@ -2,6 +2,10 @@ CC = gcc
 CFLAGS := -I. -fPIC -Wall -std=c99 -O3
 INSTALL_DIR ?= $(HOME)/eqcinst
 
+ifeq ($(shell uname), Darwin)
+CFLAGS += -ffp-contract=off
+endif
+
 all: thermo.o linalg.o common.o satpt.o pt.o rhou.o ps.o rhot.o eqc.o
 	$(CC) $(CFLAGS) -shared thermo.o linalg.o common.o satpt.o pt.o rhou.o ps.o rhot.o eqc.o -lm -o libeqc.so
 	ar r libeqc.a thermo.o linalg.o common.o satpt.o pt.o rhou.o ps.o rhot.o eqc.o

@@ -24,9 +24,9 @@ from clib import *
 # where this file is placed for the following:
 DBPATH =     __file__.replace('eqc.py', 'thermo.inp')
 HEADERFILE = __file__.replace('eqc.py', 'eqc.h')
-if system()=='Linux':     LIBPATH = __file__.replace('eqc.py', 'libeqc.so')
+if system() in ('Linux', 'Darwin'): LIBPATH = __file__.replace('eqc.py', 'libeqc.so')
 elif system()=='Windows': LIBPATH = __file__.replace('eqc.py', 'libeqc.dll')
-else: raise Exception("Failed to find a supported correct OS, should be Linux or Windows.")
+else: raise Exception("Failed to find a supported correct OS, should be Linux, macOS or Windows.")
 letters = set(ascii_letters)
 
 class EqCalculator(object):
