@@ -22,7 +22,10 @@
     + python3-numpy
     + gcc
 
-- Build Instructions (Linux)
+- Build Instructions (Linux and macOS)
+
+    On macOS, first install the command line compiler tools:\
+    $ xcode-select --install
 
     To build and install in '$HOME/eqcinst' type:\
     $ cd source\
@@ -36,6 +39,8 @@
 
     Once installed, add the location to your PYTHONPATH in your .bashrc file:\
     export PYTHONPATH=${PYTHONPATH}:${HOME}/eqcinst
+
+    On macOS, the default shell is zsh, so add this line to your .zshrc file instead.
 
 - Build Instructions (Windows)
 
